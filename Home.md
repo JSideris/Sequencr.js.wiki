@@ -75,12 +75,12 @@ Sequencr.chain.apply(this, [[function1, function2, function3], 10]);
 Calls a function (callback) as if it was the body of a for loop, and adds a timeout (defined by the `timeout` argument) between each iteration. If JavaScript had a sleep function, Sequencr.for might look something like this:
 
 ```javascript
-    for(var i = startInclusive; i < endExclusive; i++)
-    {
-        callback(i);
-        sleep(timeout);
-    }
-    onCompleted();
+for(var i = startInclusive; i < endExclusive; i++)
+{
+    callback(i);
+    sleep(timeout);
+}
+onCompleted();
 ```
 ### Arguments
 **startInclusive:** The initial value of the iterator in the for loop (inclusive). See the above example.
