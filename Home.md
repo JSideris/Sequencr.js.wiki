@@ -150,5 +150,14 @@ function MyThing(){
 
 var that = new MyThing();
 
-Sequencr.for.apply(this, [0, 3, function(i){console.log(i);}, 1000, function(){that.completeCallback.call(that)}]);
+Sequencr.for.apply(this, [
+    0, 
+    3, 
+    function(i){
+        console.log(i);
+    }, 
+    1000, 
+    function(){
+        that.completeCallback.call(that)
+}]);
 ```
