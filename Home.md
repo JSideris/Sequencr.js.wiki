@@ -21,9 +21,9 @@ setTimeout(funciton(timeout){
         function2();
         setTimeout(function(timeout){
             function3();
-        }, timeout)
-    }, timeout)
-}, 10);
+        }, timeout, timeout)
+    }, timeout, timeout)
+}, 10, 10);
 ```
 
 becomes this:
