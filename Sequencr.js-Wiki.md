@@ -5,6 +5,10 @@ There are currently two helpers in this library:
 Sequencr.chain - for chaining functions together
 Sequencr.for - for a for loop with "sleeps"
 
+## Coffee? Thank you.
+
+I created this library to use in some of my own projects to avoid callback hell, but thought it would be useful to a lot of other people who either struggle with callback hell themselves, or who are frustrated with JavaScript's lack of a clean solution for chaining functions, and prefer to have tidy code. This is obviously a fairly simple library and it's free to use for whatever you need it for. If you'd like to say "thank you", [buy me a coffee](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=XFMC6SQEDWU9W).
+
 ## Sequencr.chain(callbacks, timeout)
 ### Description
 Calls a chain of functions in order, separated by timeouts (defined by the `timeout` argument). `Sequencr.chain` is non-breaking, and the first callback in the `callbacks` array won't be executed until after the first timeout. If an `onCompleted` callback is required, set it as the last element of the `callbacks` array. Replaces the all-too-common callback hell as this:
