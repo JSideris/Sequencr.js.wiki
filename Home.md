@@ -19,15 +19,18 @@ While the code is free to use, this wiki is subject to copyright.
 Calls a chain of functions in order, separated by timeouts (defined by the `timeout` argument). `Sequencr.chain` is non-breaking, and the first callback in the `callbacks` array won't be executed until after the first timeout. If an `onCompleted` callback is required, set it as the last element of the `callbacks` array. Replaces the all-too-common callback hell as this:
 
 ```javascript
-setTimeout(function(timeout){
+setTimeout(function(timeout)
+    {
     function1();
-    setTimeout(function(timeout){
-        function2();
-        setTimeout(function(timeout){
-            function3();
+    setTimeout(function(timeout)
+        {
+            function2();
+            setTimeout(function(timeout)
+            {
+                function3();
+            }, timeout, timeout)
         }, timeout, timeout)
-    }, timeout, timeout)
-}, 10, 10);
+    }, 10, 10);
 ```
 
 becomes this:
@@ -59,9 +62,10 @@ When you use the above code, the following things happen:
 To pass parameters (for instance, `function2(a, b, c)`), use parameterless anonymous functions.
 
 ```javascript
-Sequencr.chain([function1, function(){
-    function2(a, b, c);
-}, function3], 10);
+Sequencr.chain([function1, function()
+    {
+        function2(a, b, c);
+    }, function3], 10);
 ```
 
 **Preserving Scope**
@@ -103,11 +107,13 @@ if(onCompleted)
 **Basic Usage**
 
 ```javascript
-Sequencr.for(0, 10, function(i){
-    console.log("Currently at iteration #" + i);
-}, 1000, function(){
-    console.log("Done!");
-});
+Sequencr.for(0, 10, function(i)
+    {
+        console.log("Currently at iteration #" + i);
+    }, 1000, function()
+    {
+        console.log("Done!");
+    });
 ```
 
 The above code counts to 10 in the console with one-second timeouts between each iteration. [Try it here](https://jsfiddle.net/ybr30pq4/) (don't forget to open your JavaScript console)!
@@ -117,9 +123,10 @@ The above code counts to 10 in the console with one-second timeouts between each
 To pass parameters (for instance, `myfunction(a, b, c)`), use parameterless anonymous functions.
 
 ```javascript
-Sequencr.for(0, 10, function(i){
-    myfunction(a, b, c); // Just ignore i in this case.
-}, 10);
+Sequencr.for(0, 10, function(i)
+    {
+        myfunction(a, b, c); // Just ignore i in this case.
+    }, 10);
 ```
 
 **Preserving Scope**
@@ -135,7 +142,8 @@ Sequencr.for.apply(this, [0, 10, myfunction, 10, completeCallback]);
 Just declare the function anywhere and pass the name in. If you need to pass parameters in, use the technique illustrated above.
 
 ```javascript
-function completeCallback(){
+function completeCallback()
+{
     console.log("Sequencr.for is done!");
 }
 
@@ -145,9 +153,11 @@ Sequencr.for(0, 10, myfunction, 10, completeCallback);
 If you do use JavaScript's `apply` or `call` to modify the scope, make sure completeCallback is in the correct scope (or else any references to `this` will be messed up). Scope can always be set inside the `onComplete` by using an anonymous function: 
 
 ```javascript
-function MyThing(){
+function MyThing()
+{
     this.x = 100;
-    this.completeCallback = function(){
+    this.completeCallback = function()
+    {
         console.log("Sequencr.for is done! By the way, this.x = " + this.x);
     }
 }
@@ -157,11 +167,13 @@ var that = new MyThing();
 Sequencr.for.apply(this, [
     0, 
     3, 
-    function(i){
+    function(i)
+    {
         console.log(i);
     }, 
     1000, 
-    function(){
+    function()
+    {
         that.completeCallback.call(that)
-}]);
+    }]);
 ```
