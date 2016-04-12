@@ -1,10 +1,14 @@
-Sequencr.js is a super-light-weight library that allows you to easily chain function calls together with timeouts in between, or set timeouts between iterations of a loop. Sequencr.js preserves scope, but if you want to ensure that the scope is 'this', you will need to call Sequencr functions using JavaScript's built-in `call` or `apply` functions. Also supports parameters, but you'll need to wrap your functions in parameterless anonymous functions. See below for examples for advanced usage.
+Sequencr.js is a super-light-weight library that allows you to easily and neatly chain function calls together with timeouts in between, or set timeouts between iterations of a loop.
 
 There are currently two helpers in this library: 
 
-Sequencr.chain - for chaining functions together
+**Sequencr.chain** - for chaining functions together
 
-Sequencr.for - for a for loop with "sleeps"
+**Sequencr.for** - for a for loop with "sleeps"
+
+Of course, the callbacks are still asynchronous (non-blocking) as the inner working mechanism is setTimeout. 
+
+Sequencr.js preserves scope, but if you want to ensure that the scope is 'this', you will need to call Sequencr functions using JavaScript's built-in `call` or `apply` functions. Also supports parameters, but you'll need to wrap your functions in anonymous functions. See below for examples for advanced usage.
 
 ## Contribute + Licensing
 
@@ -59,7 +63,7 @@ When you use the above code, the following things happen:
 
 **Passing Parameters**
 
-To pass parameters (for instance, `function2(a, b, c)`), use parameterless anonymous functions.
+To pass parameters (for instance, `function2(a, b, c)`), use anonymous functions.
 
 ```javascript
 Sequencr.chain([function1, function()
@@ -120,12 +124,12 @@ The above code counts to 10 in the console with one-second timeouts between each
 
 **Passing Different Parameters**
 
-To pass parameters (for instance, `myfunction(a, b, c)`), use parameterless anonymous functions.
+To pass parameters (for instance, `myfunction(a, b, c)`), use anonymous functions.
 
 ```javascript
 Sequencr.for(0, 10, function(i)
     {
-        myfunction(a, b, c); // Just ignore i in this case.
+        myfunction(a, b, c); //i won't be offended if you don't use it.
     }, 10);
 ```
 
