@@ -82,7 +82,11 @@ for(var i = startInclusive; i < endExclusive; i++)
     callback(i);
     sleep(timeout);
 }
-onCompleted();
+
+if(onCompleted)
+{
+    onCompleted();
+}
 ```
 ### Arguments
 **startInclusive:** The initial value of the iterator in the for loop (inclusive). See the above example.
