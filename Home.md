@@ -1,10 +1,12 @@
 Sequencr.js is a super-light-weight library that allows you to easily and neatly chain function calls together with timeouts in between, or set timeouts between iterations of a loop.
 
-There are currently two helpers in this library: 
+There are currently three helpers in this library: 
 
 **Sequencr.chain** - for chaining functions together
 
 **Sequencr.for** - for a for loop with "sleeps"
+
+**Sequencr.do** - for a do loop with "sleeps"
 
 Of course, the callbacks are still asynchronous (non-blocking) as the inner working mechanism is setTimeout. 
 
@@ -24,17 +26,17 @@ Calls a chain of functions in order, separated by timeouts (defined by the `time
 
 ```javascript
 setTimeout(function(timeout)
-    {
+{
     function1();
     setTimeout(function(timeout)
+    {
+        function2();
+        setTimeout(function(timeout)
         {
-            function2();
-            setTimeout(function(timeout)
-            {
-                function3();
-            }, timeout, timeout)
+            function3();
         }, timeout, timeout)
-    }, 10, 10);
+    }, timeout, timeout)
+}, 10, 10);
 ```
 
 becomes this:
@@ -67,9 +69,9 @@ To pass parameters (for instance, `function2(a, b, c)`), use anonymous functions
 
 ```javascript
 Sequencr.chain([function1, function()
-    {
-        function2(a, b, c);
-    }, function3], 10);
+{
+    function2(a, b, c);
+}, function3], 10);
 ```
 
 **Preserving Scope**
@@ -114,12 +116,12 @@ if(onCompleted)
 
 ```javascript
 Sequencr.for(0, 10, function(i)
-    {
-        console.log("Currently at iteration #" + i);
-    }, 1000, function()
-    {
-        console.log("Done!");
-    });
+{
+    console.log("Currently at iteration #" + i);
+}, 1000, function()
+{
+    console.log("Done!");
+});
 ```
 
 **Breaking (new)**
@@ -134,9 +136,9 @@ To pass parameters (for instance, `myfunction(a, b, c)`), use anonymous function
 
 ```javascript
 Sequencr.for(0, 10, function(i)
-    {
-        myfunction(a, b, c); //i won't be offended if you don't use it.
-    }, 10);
+{
+    myfunction(a, b, c); //i won't be offended if you don't use it.
+}, 10);
 ```
 
 **Preserving Scope**
@@ -185,5 +187,31 @@ Sequencr.for.apply(this, [
     function()
     {
         that.completeCallback.call(that)
-    }]);
+}]);
+```
+
+## Sequencr.do(callback, timeout)
+### Description
+A simplified version of Sequencr.for that runs infinitely and does not have an onCompleted callback. It's possible to break out of the loop by returning false in the callback.
+
+### Arguments
+
+**callback:** The function to call each iteration. The function should accept one parameter for the value of the iterator.
+
+**timeout:** The timeout in ms between iterations.
+
+### Examples
+**Basic Usage**
+
+```javascript
+var i = 0;
+Sequencr.do(function()
+{
+    console.log("Iteration #" + i);
+    i++;
+    if(i == 10)
+    {
+        return false;
+    }
+}, 1000);
 ```
