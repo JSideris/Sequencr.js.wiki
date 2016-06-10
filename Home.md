@@ -2,11 +2,11 @@ Sequencr.js is a super-light-weight library that allows you to easily and neatly
 
 There are currently three helpers in this library: 
 
-**Sequencr.chain** - for chaining functions together
+**Sequencr.chain** - chains functions together with timeouts in-between
 
-**Sequencr.for** - for a for loop with "sleeps"
+**Sequencr.for** - a for loop with timeouts
 
-**Sequencr.do** - for a do loop with "sleeps"
+**Sequencr.do** - a do loop with timeouts (great for game update loops)
 
 Of course, the callbacks are still asynchronous (non-blocking) as the inner working mechanism is setTimeout. 
 
@@ -192,7 +192,7 @@ Sequencr.for.apply(this, [
 
 ## Sequencr.do(callback, timeout)
 ### Description
-A simplified version of Sequencr.for that runs infinitely and does not have an onCompleted callback. It's possible to break out of the loop by returning false in the callback.
+A simplified version of Sequencr.for that runs infinitely and does not have an onCompleted callback. It's possible to break out of the loop by returning false in the callback. Great for game update loops.
 
 ### Arguments
 
