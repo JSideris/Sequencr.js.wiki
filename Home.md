@@ -88,7 +88,9 @@ Calls a function (callback) as if it was the body of a for loop, and adds a time
 for(var i = startInclusive; i < endExclusive; i++)
 {
     sleep(timeout);
-    callback(i);
+    if(callback(i) === false){
+        break;
+    }
 }
 
 if(onCompleted)
