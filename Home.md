@@ -120,6 +120,10 @@ Sequencr.for(0, 10, function(i)
     });
 ```
 
+**Breaking (new)**
+
+To break out of the loop early, return `false` in `callback`. This will immediately result in the `onCompleted` function being called. Any other return value will be ignored.
+
 The above code counts to 10 in the console with one-second timeouts between each iteration. [Try it here](https://jsfiddle.net/ybr30pq4/) (don't forget to open your JavaScript console)!
 
 **Passing Different Parameters**
