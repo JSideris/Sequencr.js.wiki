@@ -186,7 +186,7 @@ Sequencr.for.apply(this, [
     1000, 
     function()
     {
-        that.completeCallback.call(that)
+        that.completeCallback.call(that);
 }]);
 ```
 
