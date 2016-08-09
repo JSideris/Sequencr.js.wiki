@@ -1,3 +1,5 @@
+Please don't forget to check out the [project page](http://jsideris.github.io/Sequencr.js/) for this library.
+
 Sequencr.js is a super-light-weight library that allows you to easily and neatly chain function calls together with timeouts in between, or set timeouts between iterations of a loop.
 
 There are currently three helpers in this library: 
