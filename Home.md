@@ -48,7 +48,7 @@ Sequencr.chain([function1, function2, function3], 10);
 ### Arguments:
 **callbacks:** An array of functions to be called one at a time. Functions should not accept parameters.
 
-**timeout:** The timeout in ms between each function call.
+**timeout:** Optional (default=1). The timeout in ms between each function call. This can be an integer, or a function that returns an integer.
 ### Examples
 **Basic Usage**
 
@@ -107,9 +107,9 @@ if(onCompleted)
 
 **callback:** The function to call each iteration. The function should accept one parameter for the value of the iterator.
 
-**timeout:** The timeout in ms between iterations.
+**timeout:** Optional (default=1). The timeout in ms between iterations. This can be an integer, or a function that returns an integer. If timeout is a function, Sequencr.js will provide a parameter for i - the current value being iterated.
 
-**onComplete:** Optional. A function to call when the for loop has completed. There will not be any delay between the final call of `callback` and the call of `onComplete`, so if a delay is required, build it into `onComplete`.
+**onComplete:** Optional. A function to call when the for loop has completed. There will not be any delay between the final call of `callback` and the call of `onComplete`, so if a delay is required, build it into `onComplete`. `onComplete` is passed a single parameter that will be true if the for loop completed without breaking (by returning false in the `callback` function).
 
 ### Examples
 **Basic Usage**
@@ -198,7 +198,7 @@ A simplified version of Sequencr.for that runs infinitely and does not have an o
 
 **callback:** The function to call each iteration. The function should accept one parameter for the value of the iterator.
 
-**timeout:** The timeout in ms between iterations.
+**timeout:** The timeout in ms between iterations. This can be an integer, or a function that returns an integer.
 
 ### Examples
 **Basic Usage**
