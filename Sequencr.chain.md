@@ -46,7 +46,11 @@ When you use the above code, the following things happen:
 Functions that return a value will pass that value to the next function automatically. Each of your functions (except the first) may optionally accept the return value of the previous function as a parameter. Unfortunately, `Sequencr.chain` per se does not return the final value because it's asynchronous. If this is something you need, check out `Sequencr.promiseChain`.
 
 ```javascript
-Sequencr.chain([function(){return 100}, function(x){return x * 2}, function(y){console.log(y)}], 10);
+Sequencr.chain([
+    function(){return 100}, 
+    function(x){return x * 2}, 
+    function(y){console.log(y)}
+], 10);
 //This will print 200 to the console.
 ```
 
