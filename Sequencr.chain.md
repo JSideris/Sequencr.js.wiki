@@ -24,7 +24,7 @@ Sequencr.chain([function1, function2, function3], 10);
 ```
 
 ### Arguments:
-**callbacks:** An array of functions to be called one at a time. Functions should not accept parameters.
+**callbacks:** An array of functions to be called one at a time. Functions may accept one parameter for the return value of the previous function. 
 
 **timeout:** Optional (default=1). The timeout in ms between each function call. This can be an integer, or a function that returns an integer.
 ### Examples
@@ -41,9 +41,18 @@ When you use the above code, the following things happen:
 3. After another 10ms, `function2` is called.
 4. After another 10ms, `function3` is called.
 
+**Piping Return Values**
+
+Functions that return a value will pass that value to the next function automatically. Each of your functions (except the first) may optionally accept the return value of the previous function as a parameter. Unfortunately, `Sequencr.chain` per se does not return the final value because it's asynchronous. If this is something you need, check out `Sequencr.promiseChain`.
+
+```javascript
+Sequencr.chain([function(){return 100}, function(x){return x * 2}, function(y){console.log(y)}], 10);
+//This will print 200 to the console.
+```
+
 **Passing Parameters**
 
-To pass parameters (for instance, `function2(a, b, c)`), use anonymous functions.
+To pass custom parameters (for instance, `function2(a, b, c)`), use anonymous functions.
 
 ```javascript
 Sequencr.chain([function1, function()
