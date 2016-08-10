@@ -7,7 +7,7 @@ Calls a function (callback) as if it was the body of a for loop, using promises 
 
 **endExclusive:** The final value of the iterator in the for loop (exclusive). Make sure this is finite because the promise chain needs to be set up all at once, so having an extremely large endExclusive can result in non-halting code.
 
-**callback:** The function to call each iteration. The functions may accept one parameter for the value of the iterator. Also, the function must return a promise (and either resolve or reject it at some point).
+**callback:** The function to call each iteration. The functions may accept one parameter for the value of the iterator. Also, the function may either return a promise (and either resolve or reject it at some point), or nothing.
 
 ### Examples
 **Basic Usage**
