@@ -58,3 +58,4 @@ To preserve scope use JavaScript's built-in `apply` function. Otherwise `this` w
 
 ```javascript
 Sequencr.chain.apply(this, [[function1, function2, function3], 10]);
+```
