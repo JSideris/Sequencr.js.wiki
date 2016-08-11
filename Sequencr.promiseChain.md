@@ -100,6 +100,4 @@ Sequencr.promiseChain([
 
 I will be looking into fixing this problem in a future update so that it's more consistent with the other methods in this library.
 
-There isn't much more to say since this is just an extension of functionality that's already built into JavaScript. If you're not familiar with promises, there are plenty of resources available online (especially check out YouTube, and while you're at it, subscribe to my channel - https://www.youtube.com/c/joshsideris). 
-
-I will say that one benefit of using `Sequencr.promiseChain` over `Sequencr.chain` is that the functions being chained can each make async calls.
+There isn't much more to say since this is just an extension of functionality that's already built into JavaScript. If you're not familiar with promises, there are plenty of resources available online (especially check out YouTube, and while you're at it, subscribe to my channel - https://www.youtube.com/c/joshsideris).
