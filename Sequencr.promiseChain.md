@@ -17,7 +17,7 @@ var myPromise = Sequencr.promiseChain([function1, function2, function3]);
 ```
 
 ### Arguments:
-**callbacks:** An array of functions to be called one at a time. Functions may accept thee parameters: `resolve`, `reject`, and `value`. The callbacks should call either `resolve` or `reject` at some point, when their work is done ([read about promise usage](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)). The `value` parameter will contain the value passed to resolve of the previously called function. Return values are ignored.
+**callbacks:** An array of functions to be called one at a time. Functions may accept three parameters: `resolve`, `reject`, and `value`. The callbacks should call either `resolve` or `reject` at some point, when their work is done ([read about promise usage](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise)). The `value` parameter will contain the value passed to resolve of the previously called function. Return values are ignored.
 
 ### Examples
 **Basic Usage**
