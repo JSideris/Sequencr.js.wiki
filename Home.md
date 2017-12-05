@@ -20,7 +20,7 @@ Sequencr.js preserves the `this` scope, and can be made to work with custom para
 
 ## Contribute + Licensing
 
-I created this library to use in some of my own projects but thought it would be useful to a lot of other people who may be frustrated with JavaScript's lack of a clean way to do sleeping/yielding. This is obviously a fairly simple library and it's free to use under the MIT license in whatever you need it for. If you'd like to say "thank you", [buy me a coffee](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=XFMC6SQEDWU9W).
+I created this library to use in some of my own projects but thought it would be useful to a lot of other people who may be frustrated with JavaScript's lack of a clean way to do sleeping/yielding. This is obviously a fairly simple library and it's free to use under the MIT license in whatever you need it for. If you'd like to say "thank you", [pledge a donation on Patreon](https://www.patreon.com/jsideris).
 
 I'd like to continue updating this library and adding new features and functionality. Please feel free to request features to josh.sideris@gmail.com or submit changes to the code.
 
