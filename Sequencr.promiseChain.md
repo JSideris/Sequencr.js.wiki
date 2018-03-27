@@ -24,21 +24,19 @@ var myPromise = Sequencr.promiseChain([function1, function2, function3]);
 
 ```javascript
 var myPromise = Sequencr.promiseChain([
-    function(resolve, reject){
+    (resolve, reject) => {
         resolve(100); //Arbitrary value.
     }, 
-    function(resolve, reject, x){
+    (resolve, reject, x) => {
         resolve(x * 2);
     }, 
-    function(resolve, reject, x){
+    (resolve, reject, x) = >{
         resolve(x + 10);
-    }, 
+    }
 ]);
  
 //Whenever/later:
-myPromise.then(function(x){
-    console.log(x); //Will print 210, given the above sequence.
-});
+myPromise.then(x => console.log(x)}); //Will print 210, given the above sequence.
 ```
 
 `Sequencr.promiseChain` returns a reference to the very last promise in the chain. The nice thing about using Sequencr.js over native promises is that Sequencr.js creates and manages the actual promises themselves. All you need to worry about is calling resolve or reject when your work is done.
@@ -48,27 +46,27 @@ Here's a more practical example involving a fairly common chain of http requests
 ```javascript
 Sequencr.promiseChain([
     //GET AN ACCESS TOKEN
-    function(resolve, reject){
+    (resolve, reject) => {
         console.log("Getting access token.");
             $.get("http://jsideris.github.io/Sequencr.js/access_token", 
                 {username: "jsideris", password: "123456789"})
-                .done(function(data){
+                .done(data => {
                     console.log("Access token is: " + data);
                     resolve(data); //Return, pass access token into next function.
-                }).fail(function(data){reject("Failed to get access token.");});
+                }).fail(data => reject("Failed to get access token."));
     }, 
     //USE THE TOKEN TO ACCESS PRIVATE CONTENT
-    function(resolve, reject, accessToken){
+    (resolve, reject, accessToken) => {
         $.get("http://jsideris.github.io/Sequencr.js/secret_file?accesstoken=" 
             + accessToken)
             .done(function(data){resolve(data);})
             .fail(function(data){reject("Failed get secret file.");});
     }
-]).then(function(data){
+]).then(data => {
     //PRINT FILE TO CONSOLE.
     console.log("Successfully retrieved file:");
     console.log(data);
-}).catch(function(reason){
+}).catch(reason => {
     //ONE OF THE ABOVE ASYNC REQUESTS FAILED.
     console.log(reason);
 });
@@ -79,7 +77,7 @@ Please note that at the moment, the scope of `this` may change (just as it would
 ```javascript
 function Obj(){
     this.x = 0;
-    this.setX = function(x, callback){
+    this.setX = (x, callback) => {
         this.x = x;
         console.log("x set to " + x);
         callback();
@@ -89,12 +87,8 @@ function Obj(){
 var myObj = new Obj();
 
 Sequencr.promiseChain([
-    function(resolve, reject){
-        myObj.setX.call(myObj, 10, resolve)
-    }, 
-    function(resolve, reject){
-        myObj.setX.call(myObj, 5, resolve)
-    }, 
+    resolve => myObj.setX.call(myObj, 10, resolve), 
+    resolve => myObj.setX.call(myObj, 5, resolve)
 ]);
 ```
 
