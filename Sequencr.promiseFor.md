@@ -15,8 +15,8 @@ Calls a function (callback) as if it was the body of a for loop, using promises 
 ```javascript
 //This will execute immediately, counting from 0 - 9 at 1s intervals.
 var myPromise = Sequencr.promiseFor(0, 10, 
-    function f(resolve, reject, i, value){ //Note i is the iterator value (not used here).
-        setTimeout(function(){
+    (resolve, reject, i, value) => { //Note i is the iterator value (not used here).
+        setTimeout(() => {
             if(!value) value = 0;
             console.log(value);
             value++;
