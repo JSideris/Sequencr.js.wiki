@@ -26,9 +26,7 @@ var myPromise = Sequencr.promiseFor(0, 10,
 );
 
 //Whenever/later (optional; use if you need a done callback):
-myPromise.then(function(){
-    console.log("Done!");
-});
+myPromise.then(() => {console.log("Done!"));
 ```
 
 **Breaking**
